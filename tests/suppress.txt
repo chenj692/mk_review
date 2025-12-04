@@ -1,0 +1,130 @@
+# File for suppressing errors found in pid 4677: "Project"
+
+# Suppression for Error #1
+UNINITIALIZED READ
+name=Error #1 (update to meaningful name)
+system call ioctl.0x5403 parameter #2
+libtinfo.so.6!_nc_set_tty_mode_sp
+libtinfo.so.6!cbreak_sp
+libncurses.so.6!newterm_sp
+libncurses.so.6!newterm
+libncurses.so.6!initscr
+Project!MacUILib_init
+Project!Initialize
+Project!main
+
+## Mod+offs-style suppression for Error #1:
+UNINITIALIZED READ
+name=Error #1 (update to meaningful name)
+system call ioctl.0x5403 parameter #2
+<libtinfo.so.6+0x1d863>
+<libtinfo.so.6+0x1b94c>
+<libncurses.so.6+0x1003b>
+<libncurses.so.6+0x104d5>
+<libncurses.so.6+0x10568>
+<Project+0x1ec9>
+<Project+0x2698>
+<Project+0x264a>
+
+# Suppression for Error #2
+UNINITIALIZED READ
+name=Error #2 (update to meaningful name)
+system call ioctl.0x5403 parameter #2
+libtinfo.so.6!_nc_set_tty_mode_sp
+libncurses.so.6!newterm_sp
+libncurses.so.6!newterm
+libncurses.so.6!initscr
+Project!MacUILib_init
+Project!Initialize
+Project!main
+
+## Mod+offs-style suppression for Error #2:
+UNINITIALIZED READ
+name=Error #2 (update to meaningful name)
+system call ioctl.0x5403 parameter #2
+<libtinfo.so.6+0x1d863>
+<libncurses.so.6+0x100a1>
+<libncurses.so.6+0x104d5>
+<libncurses.so.6+0x10568>
+<Project+0x1ec9>
+<Project+0x2698>
+<Project+0x264a>
+
+# Suppression for Error #3
+UNINITIALIZED READ
+name=Error #3 (update to meaningful name)
+system call ioctl.0x5403 parameter #2
+libtinfo.so.6!_nc_set_tty_mode_sp
+libtinfo.so.6!cbreak_sp
+Project!MacUILib_init
+Project!Initialize
+Project!main
+
+## Mod+offs-style suppression for Error #3:
+UNINITIALIZED READ
+name=Error #3 (update to meaningful name)
+system call ioctl.0x5403 parameter #2
+<libtinfo.so.6+0x1d863>
+<libtinfo.so.6+0x1b94c>
+<Project+0x1ed3>
+<Project+0x2698>
+<Project+0x264a>
+
+# Suppression for Error #4
+UNINITIALIZED READ
+name=Error #4 (update to meaningful name)
+system call ioctl.0x5403 parameter #2
+libtinfo.so.6!_nc_set_tty_mode_sp
+libncurses.so.6!endwin_sp
+libncurses.so.6!*
+libc.so.6!*
+libc.so.6!__clock_nanosleep
+libc.so.6!__GI___nanosleep
+libc.so.6!usleep
+Project!MacUILib_Delay
+Project!LoopDelay
+Project!main
+
+## Mod+offs-style suppression for Error #4:
+UNINITIALIZED READ
+name=Error #4 (update to meaningful name)
+system call ioctl.0x5403 parameter #2
+<libtinfo.so.6+0x1d863>
+<libncurses.so.6+0xec02>
+<libncurses.so.6+0x1dfa7>
+<libc.so.6+0x45330>
+<libc.so.6+0xeca7a>
+<libc.so.6+0xf9a27>
+<libc.so.6+0x12975c>
+<Project+0x1f3f>
+<Project+0x2adc>
+<Project+0x2660>
+
+# Suppression for Error #5
+POSSIBLE LEAK
+name=Error #5 (update to meaningful name)
+libdrmemorylib.so!replace_malloc
+libc.so.6!__GI___tsearch
+libtinfo.so.6!*
+libtinfo.so.6!_nc_tiparm
+libncurses.so.6!newterm_sp
+libncurses.so.6!newterm
+libncurses.so.6!initscr
+Project!MacUILib_init
+Project!Initialize
+Project!main
+
+## Mod+offs-style suppression for Error #5:
+POSSIBLE LEAK
+name=Error #5 (update to meaningful name)
+<libdrmemorylib.so+0x4b3c0>
+<libc.so.6+0x128572>
+<libtinfo.so.6+0x146c8>
+<libtinfo.so.6+0x19279>
+<libncurses.so.6+0xfb54>
+<libncurses.so.6+0x104d5>
+<libncurses.so.6+0x10568>
+<Project+0x1ec9>
+<Project+0x2698>
+<Project+0x264a>
+

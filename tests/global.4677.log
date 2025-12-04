@@ -1,0 +1,145 @@
+process=4677, parent=4650
+Dr. Memory version 2.6.20368 build 0 built on Oct 11 2025 03:00:23
+start time: 3724822:45:24.808 == 22:45:24.808 12/04/2025
+Recorded 17 suppression(s) from default /home/jason-cheng/Downloads/DrMemory-Linux-2.6.20368/bin64/suppress-default.txt
+new thread #0 id=4677
+
+module load event: "libdrmemorylib.so" 0x00007d377b3fb000-0x00007d377b55c000 modid: 1 /home/jason-cheng/Downloads/DrMemory-Linux-2.6.20368/bin64/release/libdrmemorylib.so
+
+module load event: "Project" 0x00007d378b3f9000-0x00007d378b3ff000 modid: 2 /home/jason-cheng/Downloads/mk_review/Project
+
+module load event: "libdynamorio.so" 0x00007d378f400000-0x00007d378f63b000 modid: 3 /home/jason-cheng/Downloads/DrMemory-Linux-2.6.20368/dynamorio/lib64/release/libdynamorio.so
+
+module load event: "ld-linux-x86-64.so.2" 0x00007d378f764000-0x00007d378f79e000 modid: 4 /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+WARNING: unable to open [vdso]
+
+module load event: "linux-vdso.so.1" 0x00007d378f7b3000-0x00007d378f7b5000 modid: 5 [vdso]
+
+module load event: "libc.so.6" 0x00007d378e600000-0x00007d378e812000 modid: 6 /usr/lib/x86_64-linux-gnu/libc.so.6
+
+module load event: "libm.so.6" 0x00007d378f2e9000-0x00007d378f3d2000 modid: 7 /usr/lib/x86_64-linux-gnu/libm.so.6
+
+module load event: "libgcc_s.so.1" 0x00007d378f3d2000-0x00007d378f400000 modid: 8 /usr/lib/x86_64-linux-gnu/libgcc_s.so.1
+WARNING: unable to load symbols for /usr/lib/x86_64-linux-gnu/libgcc_s.so.1
+
+module load event: "libstdc++.so.6" 0x00007d378ea00000-0x00007d378ec7e000 modid: 9 /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33
+WARNING: unable to load symbols for /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33
+WARNING: assuming operator new[] is non-placement in libstdc++.so.6 @0x00007d378eabba50
+WARNING: assuming operator new is non-placement in libstdc++.so.6 @0x00007d378eabba30
+WARNING: assuming operator new is non-placement in libstdc++.so.6 @0x00007d378eabb980
+WARNING: assuming operator new[] is non-placement in libstdc++.so.6 @0x00007d378eabba60
+WARNING: assuming operator delete is non-placement in libstdc++.so.6 @0x00007d378eabba90
+WARNING: assuming operator delete is non-placement in libstdc++.so.6 @0x00007d378eab98b0
+WARNING: assuming operator delete[] is non-placement in libstdc++.so.6 @0x00007d378eabbac0
+WARNING: assuming operator delete is non-placement in libstdc++.so.6 @0x00007d378eabbaa0
+WARNING: assuming operator delete is non-placement in libstdc++.so.6 @0x00007d378eabba80
+WARNING: assuming operator delete[] is non-placement in libstdc++.so.6 @0x00007d378eabbab0
+WARNING: assuming operator delete[] is non-placement in libstdc++.so.6 @0x00007d378eab98e0
+WARNING: assuming operator delete[] is non-placement in libstdc++.so.6 @0x00007d378eabbad0
+
+module load event: "libtinfo.so.6" 0x00007d378f64f000-0x00007d378f683000 modid: 10 /usr/lib/x86_64-linux-gnu/libtinfo.so.6.4
+WARNING: unable to load symbols for /usr/lib/x86_64-linux-gnu/libtinfo.so.6.4
+
+module load event: "libncurses.so.6" 0x00007d378f683000-0x00007d378f6ac000 modid: 11 /usr/lib/x86_64-linux-gnu/libncurses.so.6.4
+WARNING: unable to load symbols for /usr/lib/x86_64-linux-gnu/libncurses.so.6.4
+WARNING: heap buffer at 0x00007d378b412d20 is of size 864 bytes, which does not match the sysarg parameter #2 size of 144 bytes.
+WARNING: heap buffer at 0x00007d378b412d20 is of size 864 bytes, which does not match the sysarg parameter #2 size of 144 bytes.
+
+NEW THREAD: main thread 4677
+
+
+Error #1: UNINITIALIZED READ: reading 0x00007ffefb125da4-0x00007ffefb125db0 12 byte(s) within 0x00007ffefb125d80-0x00007ffefb125dbc
+# 0 system call ioctl.0x5403 parameter #2
+# 1 libtinfo.so.6!_nc_set_tty_mode_sp (0x00007d378f66c863 <libtinfo.so.6+0x1d863>) modid:10
+# 2 libtinfo.so.6!cbreak_sp     (0x00007d378f66a94c <libtinfo.so.6+0x1b94c>) modid:10
+# 3 libncurses.so.6!newterm_sp      (0x00007d378f69303b <libncurses.so.6+0x1003b>) modid:11
+# 4 libncurses.so.6!newterm         (0x00007d378f6934d5 <libncurses.so.6+0x104d5>) modid:11
+# 5 libncurses.so.6!initscr         (0x00007d378f693568 <libncurses.so.6+0x10568>) modid:11
+# 6 MacUILib_init [/home/jason-cheng/Downloads/mk_review/MacUILib.cpp:61] (0x00007d378b3faec9 <Project+0x1ec9>) modid:2
+# 7 Initialize [/home/jason-cheng/Downloads/mk_review/Project.cpp:44] (0x00007d378b3fb698 <Project+0x2698>) modid:2
+# 8 main    [/home/jason-cheng/Downloads/mk_review/Project.cpp:27] (0x00007d378b3fb64a <Project+0x264a>) modid:2
+Note: @0:00:00.744 in thread 4677
+	error end
+
+Error #2: UNINITIALIZED READ: reading 0x00007ffefb125e14-0x00007ffefb125e20 12 byte(s) within 0x00007ffefb125df0-0x00007ffefb125e2c
+# 0 system call ioctl.0x5403 parameter #2
+# 1 libtinfo.so.6!_nc_set_tty_mode_sp (0x00007d378f66c863 <libtinfo.so.6+0x1d863>) modid:10
+# 2 libncurses.so.6!newterm_sp      (0x00007d378f6930a1 <libncurses.so.6+0x100a1>) modid:11
+# 3 libncurses.so.6!newterm         (0x00007d378f6934d5 <libncurses.so.6+0x104d5>) modid:11
+# 4 libncurses.so.6!initscr         (0x00007d378f693568 <libncurses.so.6+0x10568>) modid:11
+# 5 MacUILib_init [/home/jason-cheng/Downloads/mk_review/MacUILib.cpp:61] (0x00007d378b3faec9 <Project+0x1ec9>) modid:2
+# 6 Initialize [/home/jason-cheng/Downloads/mk_review/Project.cpp:44] (0x00007d378b3fb698 <Project+0x2698>) modid:2
+# 7 main    [/home/jason-cheng/Downloads/mk_review/Project.cpp:27] (0x00007d378b3fb64a <Project+0x264a>) modid:2
+Note: @0:00:00.746 in thread 4677
+	error end
+
+Error #3: UNINITIALIZED READ: reading 0x00007ffefb125ec4-0x00007ffefb125ed0 12 byte(s) within 0x00007ffefb125ea0-0x00007ffefb125edc
+# 0 system call ioctl.0x5403 parameter #2
+# 1 libtinfo.so.6!_nc_set_tty_mode_sp (0x00007d378f66c863 <libtinfo.so.6+0x1d863>) modid:10
+# 2 libtinfo.so.6!cbreak_sp     (0x00007d378f66a94c <libtinfo.so.6+0x1b94c>) modid:10
+# 3 MacUILib_init [/home/jason-cheng/Downloads/mk_review/MacUILib.cpp:63] (0x00007d378b3faed3 <Project+0x1ed3>) modid:2
+# 4 Initialize [/home/jason-cheng/Downloads/mk_review/Project.cpp:44] (0x00007d378b3fb698 <Project+0x2698>) modid:2
+# 5 main    [/home/jason-cheng/Downloads/mk_review/Project.cpp:27] (0x00007d378b3fb64a <Project+0x264a>) modid:2
+Note: @0:00:00.751 in thread 4677
+	error end
+WARNING: unable to load symbols for /usr/lib/x86_64-linux-gnu/libc.so.6
+
+Error #4: UNINITIALIZED READ: reading 0x00007ffefb1257c4-0x00007ffefb1257d0 12 byte(s) within 0x00007ffefb1257a0-0x00007ffefb1257dc
+# 0 system call ioctl.0x5403 parameter #2
+# 1 libtinfo.so.6!_nc_set_tty_mode_sp (0x00007d378f66c863 <libtinfo.so.6+0x1d863>) modid:10
+# 2 libncurses.so.6!endwin_sp       (0x00007d378f691c02 <libncurses.so.6+0xec02>) modid:11
+# 3 libncurses.so.6!?               (0x00007d378f6a0fa7 <libncurses.so.6+0x1dfa7>) modid:11
+# 4 libc.so.6!?         (0x00007d378e645330 <libc.so.6+0x45330>) modid:6
+# 5 libc.so.6!__clock_nanosleep [../sysdeps/unix/sysv/linux/clock_nanosleep.c:78] (0x00007d378e6eca7a <libc.so.6+0xeca7a>) modid:6
+# 6 libc.so.6!__GI___nanosleep [../sysdeps/unix/sysv/linux/nanosleep.c:25] (0x00007d378e6f9a27 <libc.so.6+0xf9a27>) modid:6
+# 7 libc.so.6!usleep    [../sysdeps/posix/usleep.c:31] (0x00007d378e72975c <libc.so.6+0x12975c>) modid:6
+# 8 MacUILib_Delay [/home/jason-cheng/Downloads/mk_review/MacUILib.cpp:80] (0x00007d378b3faf3f <Project+0x1f3f>) modid:2
+# 9 LoopDelay [/home/jason-cheng/Downloads/mk_review/Project.cpp:125] (0x00007d378b3fbadc <Project+0x2adc>) modid:2
+#10 main    [/home/jason-cheng/Downloads/mk_review/Project.cpp:34] (0x00007d378b3fb660 <Project+0x2660>) modid:2
+Note: @0:00:04.433 in thread 4677
+	error end
+
+Error #5: POSSIBLE LEAK 24 direct bytes 0x00007d378b420940-0x00007d378b420958 + 177 indirect bytes
+# 0 replace_malloc    [/home/runner/work/drmemory/drmemory/common/alloc_replace.c:2582] (0x00007d377b4463c0 <libdrmemorylib.so+0x4b3c0>) modid:1
+# 1 libc.so.6!__GI___tsearch [./misc/tsearch.c:337] (0x00007d378e728572 <libc.so.6+0x128572>) modid:6
+# 2 libtinfo.so.6!?             (0x00007d378f6636c8 <libtinfo.so.6+0x146c8>) modid:10
+# 3 libtinfo.so.6!_nc_tiparm    (0x00007d378f668279 <libtinfo.so.6+0x19279>) modid:10
+# 4 libncurses.so.6!newterm_sp      (0x00007d378f692b54 <libncurses.so.6+0xfb54>) modid:11
+# 5 libncurses.so.6!newterm         (0x00007d378f6934d5 <libncurses.so.6+0x104d5>) modid:11
+# 6 libncurses.so.6!initscr         (0x00007d378f693568 <libncurses.so.6+0x10568>) modid:11
+# 7 MacUILib_init [/home/jason-cheng/Downloads/mk_review/MacUILib.cpp:61] (0x00007d378b3faec9 <Project+0x1ec9>) modid:2
+# 8 Initialize [/home/jason-cheng/Downloads/mk_review/Project.cpp:44] (0x00007d378b3fb698 <Project+0x2698>) modid:2
+# 9 main    [/home/jason-cheng/Downloads/mk_review/Project.cpp:27] (0x00007d378b3fb64a <Project+0x264a>) modid:2
+	error end
+
+DUPLICATE ERROR COUNTS:
+
+SUPPRESSIONS USED:
+
+ERRORS FOUND:
+      0 unique,     0 total unaddressable access(es)
+      4 unique,     4 total uninitialized access(es)
+      0 unique,     0 total invalid heap argument(s)
+      0 unique,     0 total warning(s)
+      0 unique,     0 total,      0 byte(s) of leak(s)
+      1 unique,     1 total,    201 byte(s) of possible leak(s)
+ERRORS IGNORED:
+      0 ignored assumed-innocuous system leak(s)
+     76 unique,   344 total, 128890 byte(s) of still-reachable allocation(s)
+         (re-run with "-show_reachable" for details)
+Fuzz details: /home/jason-cheng/Downloads/DrMemory-Linux-2.6.20368/drmemory/logs/DrMemory-Project.4677.000/fuzz_results.txt
+Details: /home/jason-cheng/Downloads/DrMemory-Linux-2.6.20368/drmemory/logs/DrMemory-Project.4677.000/results.txt
+
+DUPLICATE POTENTIAL ERROR COUNTS:
+
+POTENTIAL ERRORS FOUND:
+      0 unique,     0 total potential unaddressable access(es)
+      0 unique,     0 total potential uninitialized access(es)
+      0 unique,     0 total potential invalid heap argument(s)
+      0 unique,     0 total potential warning(s)
+      0 unique,     0 total,      0 byte(s) of potential leak(s)
+      0 unique,     0 total,      0 byte(s) of potential possible leak(s)
+Fuzz details: /home/jason-cheng/Downloads/DrMemory-Linux-2.6.20368/drmemory/logs/DrMemory-Project.4677.000/fuzz_results.txt
+Details: /home/jason-cheng/Downloads/DrMemory-Linux-2.6.20368/drmemory/logs/DrMemory-Project.4677.000/potential_errors.txt
+Exiting @0:00:04.505 in thread 4677
+LOG END

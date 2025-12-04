@@ -1,0 +1,81 @@
+Dr. Memory version 2.6.20368 build 0 built on Oct 11 2025 03:00:23
+Dr. Memory results for pid 4677: "Project"
+Recorded 17 suppression(s) from default /home/jason-cheng/Downloads/DrMemory-Linux-2.6.20368/bin64/suppress-default.txt
+
+Error #1: UNINITIALIZED READ: reading 0x00007ffefb125da4-0x00007ffefb125db0 12 byte(s) within 0x00007ffefb125d80-0x00007ffefb125dbc
+# 0 system call ioctl.0x5403 parameter #2
+# 1 libtinfo.so.6!_nc_set_tty_mode_sp                  +0x42     (0x00007d378f66c863 <libtinfo.so.6+0x1d863>)
+# 2 libtinfo.so.6!cbreak_sp                            +0x8b     (0x00007d378f66a94c <libtinfo.so.6+0x1b94c>)
+# 3 libncurses.so.6!newterm_sp                         +0xeda    (0x00007d378f69303b <libncurses.so.6+0x1003b>)
+# 4 libncurses.so.6!newterm                            +0x44     (0x00007d378f6934d5 <libncurses.so.6+0x104d5>)
+# 5 libncurses.so.6!initscr                            +0x77     (0x00007d378f693568 <libncurses.so.6+0x10568>)
+# 6 MacUILib_init                                       [/home/jason-cheng/Downloads/mk_review/MacUILib.cpp:61]
+# 7 Initialize                                          [/home/jason-cheng/Downloads/mk_review/Project.cpp:44]
+# 8 main                                                [/home/jason-cheng/Downloads/mk_review/Project.cpp:27]
+Note: @0:00:00.744 in thread 4677
+
+Error #2: UNINITIALIZED READ: reading 0x00007ffefb125e14-0x00007ffefb125e20 12 byte(s) within 0x00007ffefb125df0-0x00007ffefb125e2c
+# 0 system call ioctl.0x5403 parameter #2
+# 1 libtinfo.so.6!_nc_set_tty_mode_sp                  +0x42     (0x00007d378f66c863 <libtinfo.so.6+0x1d863>)
+# 2 libncurses.so.6!newterm_sp                         +0xf40    (0x00007d378f6930a1 <libncurses.so.6+0x100a1>)
+# 3 libncurses.so.6!newterm                            +0x44     (0x00007d378f6934d5 <libncurses.so.6+0x104d5>)
+# 4 libncurses.so.6!initscr                            +0x77     (0x00007d378f693568 <libncurses.so.6+0x10568>)
+# 5 MacUILib_init                                       [/home/jason-cheng/Downloads/mk_review/MacUILib.cpp:61]
+# 6 Initialize                                          [/home/jason-cheng/Downloads/mk_review/Project.cpp:44]
+# 7 main                                                [/home/jason-cheng/Downloads/mk_review/Project.cpp:27]
+Note: @0:00:00.746 in thread 4677
+
+Error #3: UNINITIALIZED READ: reading 0x00007ffefb125ec4-0x00007ffefb125ed0 12 byte(s) within 0x00007ffefb125ea0-0x00007ffefb125edc
+# 0 system call ioctl.0x5403 parameter #2
+# 1 libtinfo.so.6!_nc_set_tty_mode_sp                  +0x42     (0x00007d378f66c863 <libtinfo.so.6+0x1d863>)
+# 2 libtinfo.so.6!cbreak_sp                            +0x8b     (0x00007d378f66a94c <libtinfo.so.6+0x1b94c>)
+# 3 MacUILib_init                                       [/home/jason-cheng/Downloads/mk_review/MacUILib.cpp:63]
+# 4 Initialize                                          [/home/jason-cheng/Downloads/mk_review/Project.cpp:44]
+# 5 main                                                [/home/jason-cheng/Downloads/mk_review/Project.cpp:27]
+Note: @0:00:00.751 in thread 4677
+
+Error #4: UNINITIALIZED READ: reading 0x00007ffefb1257c4-0x00007ffefb1257d0 12 byte(s) within 0x00007ffefb1257a0-0x00007ffefb1257dc
+# 0 system call ioctl.0x5403 parameter #2
+# 1 libtinfo.so.6!_nc_set_tty_mode_sp                  +0x42     (0x00007d378f66c863 <libtinfo.so.6+0x1d863>)
+# 2 libncurses.so.6!endwin_sp                          +0x121    (0x00007d378f691c02 <libncurses.so.6+0xec02>)
+# 3 libncurses.so.6!?                                  +0x0      (0x00007d378f6a0fa7 <libncurses.so.6+0x1dfa7>)
+# 4 libc.so.6!?                                        +0x0      (0x00007d378e645330 <libc.so.6+0x45330>)
+# 5 libc.so.6!__clock_nanosleep                         [../sysdeps/unix/sysv/linux/clock_nanosleep.c:78]
+# 6 libc.so.6!__GI___nanosleep                          [../sysdeps/unix/sysv/linux/nanosleep.c:25]
+# 7 libc.so.6!usleep                                    [../sysdeps/posix/usleep.c:31]
+# 8 MacUILib_Delay                                      [/home/jason-cheng/Downloads/mk_review/MacUILib.cpp:80]
+# 9 LoopDelay                                           [/home/jason-cheng/Downloads/mk_review/Project.cpp:125]
+#10 main                                                [/home/jason-cheng/Downloads/mk_review/Project.cpp:34]
+Note: @0:00:04.433 in thread 4677
+
+Error #5: POSSIBLE LEAK 24 direct bytes 0x00007d378b420940-0x00007d378b420958 + 177 indirect bytes
+# 0 replace_malloc               [/home/runner/work/drmemory/drmemory/common/alloc_replace.c:2582]
+# 1 libc.so.6!__GI___tsearch     [./misc/tsearch.c:337]
+# 2 libtinfo.so.6!?             +0x0      (0x00007d378f6636c8 <libtinfo.so.6+0x146c8>)
+# 3 libtinfo.so.6!_nc_tiparm    +0xb8     (0x00007d378f668279 <libtinfo.so.6+0x19279>)
+# 4 libncurses.so.6!newterm_sp  +0x9f3    (0x00007d378f692b54 <libncurses.so.6+0xfb54>)
+# 5 libncurses.so.6!newterm     +0x44     (0x00007d378f6934d5 <libncurses.so.6+0x104d5>)
+# 6 libncurses.so.6!initscr     +0x77     (0x00007d378f693568 <libncurses.so.6+0x10568>)
+# 7 MacUILib_init                [/home/jason-cheng/Downloads/mk_review/MacUILib.cpp:61]
+# 8 Initialize                   [/home/jason-cheng/Downloads/mk_review/Project.cpp:44]
+# 9 main                         [/home/jason-cheng/Downloads/mk_review/Project.cpp:27]
+
+===========================================================================
+FINAL SUMMARY:
+
+DUPLICATE ERROR COUNTS:
+
+SUPPRESSIONS USED:
+
+ERRORS FOUND:
+      0 unique,     0 total unaddressable access(es)
+      4 unique,     4 total uninitialized access(es)
+      0 unique,     0 total invalid heap argument(s)
+      0 unique,     0 total warning(s)
+      0 unique,     0 total,      0 byte(s) of leak(s)
+      1 unique,     1 total,    201 byte(s) of possible leak(s)
+ERRORS IGNORED:
+     76 unique,   344 total, 128890 byte(s) of still-reachable allocation(s)
+         (re-run with "-show_reachable" for details)
+Fuzz details: /home/jason-cheng/Downloads/DrMemory-Linux-2.6.20368/drmemory/logs/DrMemory-Project.4677.000/fuzz_results.txt
+Details: /home/jason-cheng/Downloads/DrMemory-Linux-2.6.20368/drmemory/logs/DrMemory-Project.4677.000/results.txt
